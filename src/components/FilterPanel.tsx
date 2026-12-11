@@ -1,41 +1,48 @@
 import React from 'react';
-import { View, Text, Switch, StyleSheet } from 'react-native';
+import { View, Text, Switch, StyleSheet, ViewStyle } from 'react-native';
 import { FilterOptions } from '../types/restroom';
 
-interface FilterPanelProps {
+export interface FilterPanelProps {
   filters: FilterOptions;
   onToggleFilter: (key: keyof FilterOptions) => void;
 }
 
-export const FilterPanel: React.FC<FilterPanelProps> = ({ filters, onToggleFilter }) => {
+interface FilterPanelStyles {
+  filterContainer: ViewStyle;
+  switchRow: ViewStyle;
+}
+
+interface FilterItemConfig {
+  key: keyof FilterOptions;
+  label: string;
+}
+
+const FILTER_ITEMS: ReadonlyArray<FilterItemConfig> = [
+  { key: 'onlyAccessible', label: 'Accessible' },
+  { key: 'onlyUnisex', label: 'Unisex' },
+  { key: 'onlyChangingTable', label: 'Changing table' }
+];
+
+export const FilterPanel: React.FC<FilterPanelProps> = ({
+  filters,
+  onToggleFilter
+}: FilterPanelProps): React.JSX.Element => {
   return (
     <View style={styles.filterContainer}>
-      <View style={styles.switchRow}>
-        <Text>Accessible</Text>
-        <Switch
-          value={filters.onlyAccessible}
-          onValueChange={() => onToggleFilter('onlyAccessible')}
-        />
-      </View>
-      <View style={styles.switchRow}>
-        <Text>Unisex</Text>
-        <Switch
-          value={filters.onlyUnisex}
-          onValueChange={() => onToggleFilter('onlyUnisex')}
-        />
-      </View>
-      <View style={styles.switchRow}>
-        <Text>Changing table</Text>
-        <Switch
-          value={filters.onlyChangingTable}
-          onValueChange={() => onToggleFilter('onlyChangingTable')}
-        />
-      </View>
+      {FILTER_ITEMS.map((item: FilterItemConfig): React.JSX.Element => (
+        <View key={item.key} style={styles.switchRow}>
+          <Text>{item.label}</Text>
+          <Switch
+            value={filters[item.key]}
+            onValueChange={(): void => onToggleFilter(item.key)}
+          />
+        </View>
+      ))}
     </View>
   );
 };
 
-const styles = StyleSheet.create({
+const styles = StyleSheet.create<FilterPanelStyles>({
   filterContainer: {
     backgroundColor: '#fff',
     padding: 12,
