@@ -1,0 +1,56 @@
+import React from 'react';
+import { View, TextInput, TouchableOpacity, Text, StyleSheet } from 'react-native';
+
+interface SearchBarProps {
+  searchQuery: string;
+  onChangeSearchQuery: (text: string) => void;
+  onSearchSubmit: () => void;
+}
+
+export const SearchBar: React.FC<SearchBarProps> = ({
+  searchQuery,
+  onChangeSearchQuery,
+  onSearchSubmit
+}) => {
+  return (
+    <View style={styles.searchContainer}>
+      <TextInput
+        style={styles.input}
+        placeholder="Search city"
+        value={searchQuery}
+        onChangeText={onChangeSearchQuery}
+        onSubmitEditing={onSearchSubmit}
+      />
+      <TouchableOpacity style={styles.searchButton} onPress={onSearchSubmit}>
+        <Text style={styles.buttonText}>Find</Text>
+      </TouchableOpacity>
+    </View>
+  );
+};
+
+const styles = StyleSheet.create({
+  searchContainer: {
+    flexDirection: 'row',
+    gap: 8,
+    marginBottom: 12
+  },
+  input: {
+    flex: 1,
+    backgroundColor: '#fff',
+    paddingHorizontal: 12,
+    paddingVertical: 8,
+    borderRadius: 8,
+    borderWidth: 1,
+    borderColor: '#ddd'
+  },
+  searchButton: {
+    backgroundColor: '#0066cc',
+    justifyContent: 'center',
+    paddingHorizontal: 16,
+    borderRadius: 8
+  },
+  buttonText: {
+    color: '#fff',
+    fontWeight: 'bold'
+  }
+});
