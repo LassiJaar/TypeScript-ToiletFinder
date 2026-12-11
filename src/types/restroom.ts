@@ -1,13 +1,13 @@
 export interface Restroom {
   id: number;
   name: string;
-  street: string;
-  city: string;
-  state: string;
+  street: string | null;
+  city: string | null;
+  state: string | null;
   accessible: boolean;
   unisex: boolean;
-  directions: string;
-  comment: string;
+  directions: string | null;
+  comment: string | null;
   latitude: number;
   longitude: number;
   created_at: string;
@@ -18,8 +18,8 @@ export interface Restroom {
   changing_table: boolean;
   edit_id: number;
   approved: boolean;
-  distance: number;
-  bearing: string;
+  distance: number | null;
+  bearing: string | null;
 }
 
 export interface FilterOptions {

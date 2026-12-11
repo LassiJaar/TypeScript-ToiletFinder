@@ -1,22 +1,38 @@
 import React from 'react';
-import { View, TextInput, TouchableOpacity, Text, StyleSheet } from 'react-native';
+import {
+  View,
+  TextInput,
+  TouchableOpacity,
+  Text,
+  StyleSheet,
+  ViewStyle,
+  TextStyle
+} from 'react-native';
 
-interface SearchBarProps {
+export interface SearchBarProps {
   searchQuery: string;
   onChangeSearchQuery: (text: string) => void;
   onSearchSubmit: () => void;
+}
+
+interface SearchBarStyles {
+  searchContainer: ViewStyle;
+  input: TextStyle;
+  searchButton: ViewStyle;
+  buttonText: TextStyle;
 }
 
 export const SearchBar: React.FC<SearchBarProps> = ({
   searchQuery,
   onChangeSearchQuery,
   onSearchSubmit
-}) => {
+}: SearchBarProps): React.JSX.Element => {
   return (
     <View style={styles.searchContainer}>
       <TextInput
         style={styles.input}
         placeholder="Search city"
+        returnKeyType="search"
         value={searchQuery}
         onChangeText={onChangeSearchQuery}
         onSubmitEditing={onSearchSubmit}
@@ -28,7 +44,7 @@ export const SearchBar: React.FC<SearchBarProps> = ({
   );
 };
 
-const styles = StyleSheet.create({
+const styles = StyleSheet.create<SearchBarStyles>({
   searchContainer: {
     flexDirection: 'row',
     gap: 8,
